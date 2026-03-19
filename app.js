@@ -84,7 +84,7 @@ function registerUser() {
 
   alert("Account created successfully");
 
-  location.replace("feed.html");
+  location.replace("index.html");
 }
 
 /* ================= LOGIN ================= */
@@ -106,7 +106,7 @@ function loginUser() {
 
   localStorage.setItem("currentUser", user.email);
 
-  location.replace("feed.html");
+  location.replace("index.html");
 }
 
 /* ================= POSTS ================= */
@@ -135,8 +135,8 @@ likes: 0
 
 Store.set("posts", posts);
 
-/* redirect to feed page after posting */
-window.location.href = "feed.html";
+/* redirect to index page after posting */
+window.location.href = "index.html";
 
 };
 
