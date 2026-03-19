@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Profile</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  Profile
+  <button onclick="history.back()">⬅</button>
+</div>
+
+<!-- PROFILE CARD -->
+<div class="container card">
+
+  <!-- BASIC INFO -->
+  <h2 id="profileName"></h2>
+  <p><b>Email:</b> <span id="profileEmail"></span></p>
+  <p><b>User ID:</b> <span id="profileId"></span></p>
+
+  <!-- FOLLOW STATS -->
+  <div style="display:flex;justify-content:space-around;margin:18px 0;">
+    <div onclick="location='followers.html?type=followers'" style="cursor:pointer">
+      <b id="followersCount">0</b>
+      <div>Followers</div>
+    </div>
+    <div onclick="location='followers.html?type=following'" style="cursor:pointer">
+      <b id="followingCount">0</b>
+      <div>Following</div>
+    </div>
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <button onclick="location='edit-profile.html'">✏️ Edit Profile</button>
+
+  <button style="background:#6b7280" onclick="logout()">
+    🚪 Logout
+  </button>
+
+  <button style="background:#ef4444" onclick="deleteAccount()">
+    ❌ Delete Account
+  </button>
+  <button onclick="location='myposts.html'">📝 My Posts</button>
+</button>
+
+</div>
+
+<script src="app.js"></script>
+<script>
+  protect();
+  loadProfile();
+</script>
+
+</body>
+</html>

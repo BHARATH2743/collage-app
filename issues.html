@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Raise Issue</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  Raise Issue
+  <button onclick="history.back()">⬅ Back</button>
+</div>
+
+<div class="container card">
+
+  <h3>Report a Problem</h3>
+
+  <!-- SELECT AUTHORITY -->
+  <label><b>Select Authority</b></label>
+  <select id="issueTarget" style="width:100%;padding:12px;margin-top:10px;border-radius:10px;border:1px solid #cbd5e1;">
+    <option value="">Select whom you want to raise issue</option>
+    <option value="Class Teacher">Class Teacher</option>
+    <option value="HOD">HOD</option>
+    <option value="Principal">Principal</option>
+    <option value="Chairman">Chairman</option>
+  </select>
+
+  <!-- ISSUE TEXT -->
+  <textarea id="issueText" placeholder="Describe your issue clearly..." style="margin-top:15px"></textarea>
+
+  <button onclick="submitIssue()">Submit Issue</button>
+
+</div>
+
+<script src="app.js"></script>
+<script>
+  protect();
+</script>
+
+</body>
+</html>

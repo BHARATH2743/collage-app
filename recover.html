@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recover Password</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="recover-container">
+    <div class="card recover-card">
+        <h2>🔐 Recover Password</h2>
+
+        <!-- EMAIL STEP -->
+        <div id="emailStep">
+            <input type="text" id="emailInput" placeholder="Enter your email">
+            <button onclick="sendOTP()">Send OTP</button>
+        </div>
+
+        <!-- OTP STEP -->
+        <div id="otpStep" style="display:none;">
+            <input type="text" id="otpInput" placeholder="Enter OTP">
+            <button onclick="verifyOTP()">Verify OTP</button>
+        </div>
+
+        <!-- RESET PASSWORD STEP -->
+        <div id="resetStep" style="display:none;">
+            <input type="password" id="newPassword" placeholder="New Password">
+            <input type="password" id="confirmNewPassword" placeholder="Confirm Password">
+            <button onclick="resetPassword()">Reset Password</button>
+        </div>
+
+        <p class="back-link">
+            <a href="login.html">⬅ Back to Login</a>
+        </p>
+    </div>
+</div>
+
+<script src="app.js"></script>
+
+<script>
+    function sendOTP() {
+        const email = document.getElementById("emailInput").value;
+
+        if (!email) {
+            alert("Please enter email");
+            return;
+        }
+
+        alert(`OTP sent to ${email}`);
+
+        document.getElementById("emailStep").style.display = "none";
+        document.getElementById("otpStep").style.display = "block";
+    }
+
+    function verifyOTP() {
+        const otp = document.getElementById("otpInput").value;
+
+        if (!otp) {
+            alert("Enter OTP");
+            return;
+        }
+
+        alert("OTP Verified ✅");
+
+        document.getElementById("otpStep").style.display = "none";
+        document.getElementById("resetStep").style.display = "block";
+    }
+
+    function resetPassword() {
+        const pass = document.getElementById("newPassword").value;
+        const confirm = document.getElementById("confirmNewPassword").value;
+
+        if (!pass || !confirm) {
+            alert("Fill all fields");
+            return;
+        }
+
+        if (pass !== confirm) {
+            alert("Passwords do not match");
+            return;
+        }
+
+        alert("Password Reset Successful 🎉");
+        window.location.href = "login.html";
+    }
+</script>
+
+</body>
+</html>

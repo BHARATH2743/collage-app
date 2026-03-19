@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  Chat
+  <button onclick="history.back()">⬅</button>
+</div>
+
+<div class="container card">
+  <input id="chatUser" placeholder="Username">
+  <textarea id="chatMsg" placeholder="Message"></textarea>
+  <button onclick="sendMessage()">Send</button>
+</div>
+
+<div class="container" id="chatBox"></div>
+
+<script src="app.js"></script>
+<script>protect();loadChat();</script>
+</body>
+</html>

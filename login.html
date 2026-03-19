@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-wrapper">
+
+  <!-- LEFT SIDE : SLIDES -->
+  <div class="login-left">
+    <h1 id="slideTitle"></h1>
+    <p id="slideDesc"></p>
+
+    <!-- DOT INDICATORS -->
+    <div class="slide-dots" id="slideDots">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE : LOGIN FORM -->
+  <div class="login-right">
+    <div class="card">
+      <h2>Welcome Back 👋</h2>
+
+      <input id="emailInput" placeholder="Email">
+      <input id="passwordInput" type="password" placeholder="Password">
+      <p class="forgot-link">
+    <a href="recover.html">Forgot Password?</a>
+</p>
+
+      <button onclick="loginUser()">Login</button>
+
+      <p style="text-align:center;margin-top:12px">
+        New user?
+        <a href="register.html">Create account</a>
+      </p>
+    </div>
+  </div>
+
+</div>
+<script src="app.js"></script>
+
+<script>
+  const slides = [
+    {
+      title: "📱 Social Feed",
+      desc: "Post updates and images easily",
+      color: "linear-gradient(135deg,#c7d2fe 0%, #a5b4fc 50%, #818cf8 100%)"
+    },
+    {
+      title: "👥 Follow System",
+      desc: "Follow users and grow your network",
+      color: "linear-gradient(135deg,#e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%)"
+    },
+    {
+      title: "🔍 Smart Search",
+      desc: "Find people and posts instantly",
+      color: "linear-gradient(135deg,#dcfce7 0%, #bbf7d0 50%, #86efac 100%)"
+    },
+    {
+      title: "💬 Chat & Issues",
+      desc: "Chat and raise issues smoothly",
+      color: "linear-gradient(135deg,#fef3c7 0%, #fde68a 50%, #facc15 100%)"
+    }
+  ];
+
+  let index = 0;
+  const title = document.getElementById("slideTitle");
+  const desc = document.getElementById("slideDesc");
+  const left = document.querySelector(".login-left");
+  const dots = document.querySelectorAll("#slideDots span");
+
+  function showSlide(){
+    title.style.animation = "none";
+    desc.style.animation = "none";
+    void title.offsetWidth;
+    void desc.offsetWidth;
+
+    title.textContent = slides[index].title;
+    desc.textContent = slides[index].desc;
+    left.style.background = slides[index].color;
+
+    dots.forEach(d => d.classList.remove("active"));
+    dots[index].classList.add("active");
+
+    title.style.animation = "slideFadeUp 0.9s ease";
+    desc.style.animation = "slideFadeUp 0.9s ease";
+
+    index = (index + 1) % slides.length;
+  }
+
+  showSlide();
+  setInterval(showSlide, 3000);
+</script>
+
+</body>
+</html>

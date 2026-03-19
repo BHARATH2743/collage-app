@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Search</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  Search
+  <button onclick="history.back()">⬅</button>
+</div>
+
+<div class="container">
+
+  <!-- SEARCH INPUT -->
+  <input id="searchInput" placeholder="Search users or posts...">
+
+<button onclick="searchContent()">Search</button>
+
+<div id="searchResults"></div>
+
+  <!-- RESULTS -->
+  <div id="searchResults"></div>
+
+</div>
+
+<script src="app.js"></script>
+<script>
+  protect();   // ✅ search is a protected page
+</script>
+
+</body>
+</html>

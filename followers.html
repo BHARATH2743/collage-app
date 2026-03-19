@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Followers</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  Connections
+  <button onclick="history.back()">⬅</button>
+</div>
+
+<div class="container">
+  <div id="followList"></div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  protect();
+  const params = new URLSearchParams(location.search);
+  const type = params.get("type") || "followers";
+  loadFollowList(type);
+</script>
+</body>
+</html>

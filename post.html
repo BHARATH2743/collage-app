@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Create Post</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="topbar">
+  Create Post
+  <button onclick="history.back()">⬅</button>
+</div>
+
+<div class="container">
+
+  <div class="card">
+
+    <textarea id="postText" placeholder="What's on your mind?"></textarea>
+
+    <input type="file" id="postImage" accept="image/*">
+
+    <button onclick="createPost()">Post</button>
+
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+
+<script>
+ protect();
+</script>
+
+</body>
+</html>

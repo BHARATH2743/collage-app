@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Feed</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  collage content
+  <div>
+   <button onclick="toggleTheme()">🌙</button>
+  </div>
+  <div>
+    <button onclick="location='chat.html'">💬</button>
+  </div>
+</div>
+
+<div class="container">
+ <div id="feed"></div>
+</div>
+<!-- BOTTOM NAVIGATION -->
+<div class="bottom-nav">
+
+  <button class="active" onclick="location='feed.html'">
+    <span>🏠</span>Feed
+  </button>
+
+  <button onclick="location='chat.html'">
+    <span>💬</span>Chat
+  </button>
+
+  <button onclick="location='issues.html'">
+    <span>📝</span>Issues
+  </button>
+
+<!-- CENTER POST BUTTON -->
+
+  <button onclick="location='profile.html'">
+    <span>👤</span>Profile
+  </button>
+
+  <button onclick="location='search.html'">
+    <span>🔍</span>Search
+  </button>
+
+<div>
+  <button class="post-btn" onclick="location='post.html'">
+    <span>➕</span>
+  </button>
+</div>
+
+</div>
+<script src="app.js"></script>
+<script>
+  protect();
+  loadFeed();
+</script>
+</body>
+</html>

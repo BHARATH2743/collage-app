@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Profile</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  Edit Profile
+  <button onclick="history.back()">⬅</button>
+</div>
+
+<div class="container card">
+  <h3>Personal Info</h3>
+
+  <input id="editName" placeholder="Full Name">
+  <input id="editEmail" placeholder="New Email">
+
+  <h3>Security</h3>
+
+  <input id="editPassword" type="password" placeholder="New Password">
+  <input id="editRecoveryEmail" placeholder="Recovery Email">
+
+  <button onclick="updateProfile()">
+    💾 Save Changes
+  </button>
+</div>
+
+<script src="app.js"></script>
+<script>
+  protect();
+  loadEditProfile();
+</script>
+
+</body>
+</html>
